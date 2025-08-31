@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Are You a Genius?</title>
+  <style>
+    body {
+      background: #1a1a1a;
+      color: #f0f0f0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-align: center;
+      color: #00ffe7;
+      text-shadow: 0 0 10px #00ffe7, 0 0 20px #0072ff;
+    }
+    .subheading {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #cccccc;
+    }
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+    button {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 0 10px #0072ff;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    #response {
+      margin-top: 30px;
+      font-size: 1.1em;
+      color: #00ffcc;
+      text-align: center;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Marwaan, The Mind Behind the Magic</h1>
+  <div class="subheading">
+    Be honest: Are you a genius, or just someone who makes genius look easy?
+  </div>
+  <div class="buttons">
+    <button onclick="showYes()">Yes</button>
+    <button id="noBtn" onmouseover="moveNo()">No</button>
+  </div>
+  <div id="response"></div>
+
+  <script>
+    function showYes() {
+      document.getElementById("response").textContent = "Genius confirmed. The world thanks you for your brilliance, Marwaan. 🧠";
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+      btn.style.position = "absolute";
+      btn.style.left = `${x}px`;
+      btn.style.top = `${y}px`;
+    }
+  </script>
+</body>
+</html>
